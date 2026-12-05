@@ -1,0 +1,1110 @@
+/* =========================================================
+   WEB & WHISKERS — 50/50 Spider-Man & Hello Kitty Game Store
+   Pure CSS3 | Created by Mariam, Burhan & Saad
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+:root {
+  /* Spider-Man Palette */
+  --spidey-red: #e11d48;
+  --spidey-blue: #1d4ed8;
+  --spidey-navy: #0f172a;
+
+  /* Hello Kitty Palette */
+  --kitty-pink: #ff85b3;
+  --kitty-blush: #fff0f5;
+  --kitty-cream: #fffdf9;
+  --kitty-gold: #facc15;
+
+  /* Comic-Kawaii Structural Tokens */
+  --ink: #18181b;
+  --border-comic: 3px solid var(--ink);
+  --shadow-comic: 6px 6px 0px var(--ink);
+  --shadow-comic-sm: 3px 3px 0px var(--ink);
+  --radius-kawaii: 22px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+  background-color: var(--kitty-blush);
+  background-image: radial-gradient(rgba(225, 29, 72, 0.14) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   AMBIENT ANIMATIONS: FALLING RIBBONS & SWAYING WEBS
+   ========================================================= */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.corner-web {
+  position: fixed;
+  top: -10px;
+  right: -10px;
+  width: 170px;
+  height: 170px;
+  opacity: 0.22;
+  transform-origin: top right;
+  animation: webSway 5s ease-in-out infinite alternate;
+  z-index: 45;
+  pointer-events: none;
+}
+
+@keyframes webSway {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(4deg) scale(1.03); }
+}
+
+.ribbon {
+  position: absolute;
+  top: -40px;
+  font-size: 1.35rem;
+  opacity: 0.75;
+  animation: ribbonFall linear infinite;
+}
+
+.ribbon:nth-child(1) { left: 8%;  animation-duration: 11s; animation-delay: 0s; }
+.ribbon:nth-child(2) { left: 24%; animation-duration: 14s; animation-delay: 3s; }
+.ribbon:nth-child(3) { left: 48%; animation-duration: 12s; animation-delay: 6s; }
+.ribbon:nth-child(4) { left: 72%; animation-duration: 15s; animation-delay: 2s; }
+.ribbon:nth-child(5) { left: 91%; animation-duration: 13s; animation-delay: 5s; }
+
+@keyframes ribbonFall {
+  0% {
+    transform: translateY(-40px) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  15% { opacity: 0.8; }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(25px); }
+  85% { opacity: 0.8; }
+  100% {
+    transform: translateY(105vh) rotate(360deg) translateX(-20px);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   HEADER & HYBRID NAVIGATION
+   ========================================================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--kitty-cream);
+  border-bottom: var(--border-comic);
+  padding: 0.85rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, var(--spidey-red) 50%, var(--kitty-pink) 50%);
+  color: white;
+  font-family: 'Bangers', cursive;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+}
+
+.brand-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+.brand-title span {
+  color: var(--spidey-red);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--kitty-pink);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  transform: translateY(-2px);
+}
+
+.cart-trigger-btn {
+  background: var(--spidey-red);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: transform 0.15s ease;
+}
+
+.cart-trigger-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* =========================================================
+   PURE CSS SLIDE-OUT CART DRAWER (NO JAVASCRIPT!)
+   ========================================================= */
+.hidden-toggle {
+  display: none;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 380px;
+  max-width: 92vw;
+  height: 100vh;
+  background: var(--kitty-cream);
+  border-left: var(--border-comic);
+  z-index: 250;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: right 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#cart-toggle:checked ~ .cart-drawer {
+  right: 0;
+  box-shadow: -10px 0 0 rgba(24, 24, 27, 0.2);
+}
+
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+#cart-toggle:checked ~ .cart-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2.5px dashed var(--kitty-pink);
+  padding-bottom: 0.85rem;
+}
+
+.cart-header h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.35rem;
+}
+
+.close-cart {
+  background: var(--kitty-pink);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-items-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.cart-item-row {
+  display: none;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  box-shadow: var(--shadow-comic-sm);
+  justify-content: space-between;
+  align-items: center;
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Show items in bag when user clicks "Add to Bag" checkboxes */
+#item-spidey:checked ~ .cart-drawer .row-spidey,
+#item-kitty:checked ~ .cart-drawer .row-kitty,
+#item-miles:checked ~ .cart-drawer .row-miles,
+#item-sanrio:checked ~ .cart-drawer .row-sanrio,
+#item-venom:checked ~ .cart-drawer .row-venom,
+#item-cinnamoroll:checked ~ .cart-drawer .row-cinnamoroll {
+  display: flex;
+}
+
+/* Visual feedback on Add to Bag labels when checked */
+#item-spidey:checked ~ main label[for="item-spidey"],
+#item-kitty:checked ~ main label[for="item-kitty"],
+#item-miles:checked ~ main label[for="item-miles"],
+#item-sanrio:checked ~ main label[for="item-sanrio"],
+#item-venom:checked ~ main label[for="item-venom"],
+#item-cinnamoroll:checked ~ main label[for="item-cinnamoroll"] {
+  background: #bbf7d0;
+  color: #14532d;
+}
+
+#item-spidey:checked ~ main label[for="item-spidey"] .default-text,
+#item-kitty:checked ~ main label[for="item-kitty"] .default-text,
+#item-miles:checked ~ main label[for="item-miles"] .default-text,
+#item-sanrio:checked ~ main label[for="item-sanrio"] .default-text,
+#item-venom:checked ~ main label[for="item-venom"] .default-text,
+#item-cinnamoroll:checked ~ main label[for="item-cinnamoroll"] .default-text {
+  display: none;
+}
+
+#item-spidey:checked ~ main label[for="item-spidey"] .added-text,
+#item-kitty:checked ~ main label[for="item-kitty"] .added-text,
+#item-miles:checked ~ main label[for="item-miles"] .added-text,
+#item-sanrio:checked ~ main label[for="item-sanrio"] .added-text,
+#item-venom:checked ~ main label[for="item-venom"] .added-text,
+#item-cinnamoroll:checked ~ main label[for="item-cinnamoroll"] .added-text {
+  display: inline;
+}
+
+.remove-item-lbl {
+  font-size: 0.78rem;
+  background: #fee2e2;
+  color: var(--spidey-red);
+  border: 1.5px solid var(--ink);
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.cart-footer {
+  border-top: 2.5px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.checkout-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  background: var(--kitty-gold);
+  color: var(--ink);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.75rem;
+  border-radius: 14px;
+  border: var(--border-comic);
+  box-shadow: var(--shadow-comic-sm);
+  transition: transform 0.15s ease;
+}
+
+.checkout-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* =========================================================
+   50/50 SPLIT HERO SECTION (HOMEPAGE)
+   ========================================================= */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.2rem 5%;
+}
+
+.hybrid-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: var(--border-comic);
+  border-radius: var(--radius-kawaii);
+  box-shadow: var(--shadow-comic);
+  overflow: hidden;
+  background: #fff;
+  margin-bottom: 3rem;
+}
+
+.hero-spidey-side {
+  background: linear-gradient(145deg, var(--spidey-red) 0%, #9f1239 100%);
+  color: #fff;
+  padding: 2.8rem 2.2rem;
+  position: relative;
+  border-right: var(--border-comic);
+}
+
+.hero-kitty-side {
+  background: linear-gradient(145deg, #ffd1e3 0%, #ffb3d1 100%);
+  color: var(--ink);
+  padding: 2.8rem 2.2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.comic-tag {
+  display: inline-block;
+  background: var(--kitty-gold);
+  color: var(--ink);
+  font-family: 'Bangers', cursive;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  padding: 0.25rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: var(--shadow-comic-sm);
+  margin-bottom: 1rem;
+  transform: rotate(-2deg);
+}
+
+.kawaii-tag {
+  display: inline-block;
+  background: #fff;
+  color: var(--spidey-red);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.85rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-comic-sm);
+  margin-bottom: 1rem;
+}
+
+.hero-spidey-side h1 {
+  font-family: 'Bangers', cursive;
+  font-size: 3rem;
+  line-height: 1.05;
+  letter-spacing: 1.5px;
+  text-shadow: 3px 3px 0 var(--ink);
+  margin-bottom: 1rem;
+}
+
+.hero-kitty-side h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.15rem;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 1.4rem;
+}
+
+.btn-primary {
+  background: var(--kitty-gold);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  padding: 0.7rem 1.4rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  transition: transform 0.15s ease;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  padding: 0.7rem 1.4rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  transition: transform 0.15s ease;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.mascot-duet-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 1.2rem;
+  box-shadow: var(--shadow-comic-sm);
+  margin-top: 1rem;
+}
+
+.mascot-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+.stat-pill {
+  background: var(--kitty-blush);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.45rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.85rem;
+}
+
+.stat-pill strong {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--spidey-red);
+}
+
+/* =========================================================
+   SECTION HEADERS & FEATURE CARDS
+   ========================================================= */
+.section-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-title-bar h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* =========================================================
+   PURE CSS GENRE FILTER TABS (GAMES CATALOG)
+   ========================================================= */
+.filter-bar {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.8rem;
+}
+
+.filter-label {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.45rem 1.15rem;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-comic-sm);
+  transition: all 0.15s ease;
+}
+
+#filter-all:checked ~ .filter-bar label[for="filter-all"],
+#filter-action:checked ~ .filter-bar label[for="filter-action"],
+#filter-cozy:checked ~ .filter-bar label[for="filter-cozy"],
+#filter-rpg:checked ~ .filter-bar label[for="filter-rpg"] {
+  background: var(--spidey-red);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Filter logic using CSS siblings */
+#filter-action:checked ~ .games-grid .game-card:not(.genre-action),
+#filter-cozy:checked ~ .games-grid .game-card:not(.genre-cozy),
+#filter-rpg:checked ~ .games-grid .game-card:not(.genre-rpg) {
+  display: none;
+}
+
+/* =========================================================
+   GAME CARDS GRID & STOCK BADGES
+   ========================================================= */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.6rem;
+}
+
+.game-card {
+  background: var(--kitty-cream);
+  border: var(--border-comic);
+  border-radius: var(--radius-kawaii);
+  box-shadow: var(--shadow-comic);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.card-banner {
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: var(--border-comic);
+  font-size: 3.4rem;
+}
+
+.banner-spidey {
+  background: linear-gradient(135deg, #ef4444, #1d4ed8);
+}
+
+.banner-kitty {
+  background: linear-gradient(135deg, #ff9ec4, #ffe4ef);
+}
+
+.banner-hybrid {
+  background: linear-gradient(135deg, #e11d48 45%, #ff85b3 55%);
+}
+
+.genre-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.stock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.in-stock {
+  background: #bbf7d0;
+  color: #14532d;
+}
+
+.low-stock {
+  background: #fef08a;
+  color: #713f12;
+  animation: pulseBadge 1.8s infinite;
+}
+
+@keyframes pulseBadge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.card-body {
+  padding: 1.3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-body h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-body p {
+  font-size: 0.9rem;
+  color: #3f3f46;
+  margin-bottom: 1rem;
+}
+
+.card-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.8rem;
+  border-top: 2px dashed #e4e4e7;
+}
+
+.price-tag {
+  font-family: 'Bangers', cursive;
+  font-size: 1.55rem;
+  letter-spacing: 0.5px;
+  color: var(--spidey-red);
+}
+
+/* Interactive Add-to-Bag Button with CSS Checked State Feedback */
+.add-bag-label {
+  background: var(--kitty-pink);
+  color: var(--ink);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.add-bag-label:hover {
+  background: var(--kitty-gold);
+  transform: translate(-1px, -1px);
+}
+
+.add-bag-label .added-text {
+  display: none;
+}
+
+/* =========================================================
+   INVENTORY STOCK TABLE
+   ========================================================= */
+.stock-table-wrap {
+  margin-top: 3rem;
+  background: #fff;
+  border: var(--border-comic);
+  border-radius: var(--radius-kawaii);
+  box-shadow: var(--shadow-comic);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  background: var(--spidey-navy);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  padding: 0.95rem 1.2rem;
+}
+
+td {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 2px solid #f4f4f5;
+  font-size: 0.94rem;
+}
+
+tr:hover td {
+  background: var(--kitty-blush);
+}
+
+/* =========================================================
+   ABOUT PAGE & TEAM CARDS (MARIAM, BURHAN, SAAD)
+   ========================================================= */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.member-card {
+  background: #fff;
+  border: var(--border-comic);
+  border-radius: var(--radius-kawaii);
+  padding: 1.6rem;
+  text-align: center;
+  box-shadow: var(--shadow-comic);
+}
+
+.member-avatar {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background: var(--kitty-blush);
+}
+
+/* =========================================================
+   CONTACT FORM & PURE CSS SUBMISSION CONFIRMATION
+   ========================================================= */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+}
+
+.info-panel,
+.form-panel {
+  background: #fff;
+  border: var(--border-comic);
+  border-radius: var(--radius-kawaii);
+  padding: 1.8rem;
+  box-shadow: var(--shadow-comic);
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--kitty-cream);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--kitty-pink);
+}
+
+.submit-lbl-btn {
+  display: inline-block;
+  background: var(--spidey-red);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  padding: 0.75rem 1.6rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-comic-sm);
+  cursor: pointer;
+}
+
+.toast-success {
+  display: none;
+  margin-top: 1rem;
+  background: #dcfce7;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  font-weight: 600;
+}
+
+#form-sent-toggle:checked ~ .toast-success {
+  display: block;
+  animation: popIn 0.35s ease;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+  margin-top: 4rem;
+  background: var(--spidey-navy);
+  color: #fff;
+  border-top: var(--border-comic);
+  padding: 2rem 5%;
+  text-align: center;
+}
+
+footer p {
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+@media (max-width: 820px) {
+  .hybrid-hero,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-spidey-side {
+    border-right: none;
+    border-bottom: var(--border-comic);
+  }
+}
+
+/* =========================================================
+   V2 UPGRADE: art covers, bigger shelf, bag counter, side picker
+   ========================================================= */
+body { counter-reset: bag; }
+.hidden-toggle.item { display:block; position:absolute; width:0; height:0; opacity:0; pointer-events:none; }
+.cart-trigger-btn::after { content:" (" counter(bag) ")"; }
+#item-spidey:checked ~ .cart-drawer .row-spidey,
+#item-kitty:checked ~ .cart-drawer .row-kitty,
+#item-miles:checked ~ .cart-drawer .row-miles,
+#item-sanrio:checked ~ .cart-drawer .row-sanrio,
+#item-venom:checked ~ .cart-drawer .row-venom,
+#item-cinnamoroll:checked ~ .cart-drawer .row-cinnamoroll,
+#item-spiderman-remastered:checked ~ .cart-drawer .row-spiderman-remastered,
+#item-ghost:checked ~ .cart-drawer .row-ghost,
+#item-hades:checked ~ .cart-drawer .row-hades,
+#item-stardew:checked ~ .cart-drawer .row-stardew,
+#item-acnh:checked ~ .cart-drawer .row-acnh,
+#item-spiritfarer:checked ~ .cart-drawer .row-spiritfarer,
+#item-p5r:checked ~ .cart-drawer .row-p5r,
+#item-ittakestwo:checked ~ .cart-drawer .row-ittakestwo,
+#item-overcooked:checked ~ .cart-drawer .row-overcooked,
+#item-bundle:checked ~ .cart-drawer .row-bundle,
+#item-gow:checked ~ .cart-drawer .row-gow,
+#item-dmc5:checked ~ .cart-drawer .row-dmc5,
+#item-sifu:checked ~ .cart-drawer .row-sifu,
+#item-hifirush:checked ~ .cart-drawer .row-hifirush,
+#item-cozygrove:checked ~ .cart-drawer .row-cozygrove,
+#item-unpacking:checked ~ .cart-drawer .row-unpacking,
+#item-shorthike:checked ~ .cart-drawer .row-shorthike,
+#item-dreamlight:checked ~ .cart-drawer .row-dreamlight,
+#item-kirby:checked ~ .cart-drawer .row-kirby,
+#item-ff7r:checked ~ .cart-drawer .row-ff7r,
+#item-dq11:checked ~ .cart-drawer .row-dq11,
+#item-hollow:checked ~ .cart-drawer .row-hollow,
+#item-mk8:checked ~ .cart-drawer .row-mk8,
+#item-movingout:checked ~ .cart-drawer .row-movingout,
+#item-splatoon3:checked ~ .cart-drawer .row-splatoon3 { display:flex; }
+#item-spidey:checked ~ main label[for="item-spidey"],
+#item-kitty:checked ~ main label[for="item-kitty"],
+#item-miles:checked ~ main label[for="item-miles"],
+#item-sanrio:checked ~ main label[for="item-sanrio"],
+#item-venom:checked ~ main label[for="item-venom"],
+#item-cinnamoroll:checked ~ main label[for="item-cinnamoroll"],
+#item-spiderman-remastered:checked ~ main label[for="item-spiderman-remastered"],
+#item-ghost:checked ~ main label[for="item-ghost"],
+#item-hades:checked ~ main label[for="item-hades"],
+#item-stardew:checked ~ main label[for="item-stardew"],
+#item-acnh:checked ~ main label[for="item-acnh"],
+#item-spiritfarer:checked ~ main label[for="item-spiritfarer"],
+#item-p5r:checked ~ main label[for="item-p5r"],
+#item-ittakestwo:checked ~ main label[for="item-ittakestwo"],
+#item-overcooked:checked ~ main label[for="item-overcooked"],
+#item-bundle:checked ~ main label[for="item-bundle"],
+#item-gow:checked ~ main label[for="item-gow"],
+#item-dmc5:checked ~ main label[for="item-dmc5"],
+#item-sifu:checked ~ main label[for="item-sifu"],
+#item-hifirush:checked ~ main label[for="item-hifirush"],
+#item-cozygrove:checked ~ main label[for="item-cozygrove"],
+#item-unpacking:checked ~ main label[for="item-unpacking"],
+#item-shorthike:checked ~ main label[for="item-shorthike"],
+#item-dreamlight:checked ~ main label[for="item-dreamlight"],
+#item-kirby:checked ~ main label[for="item-kirby"],
+#item-ff7r:checked ~ main label[for="item-ff7r"],
+#item-dq11:checked ~ main label[for="item-dq11"],
+#item-hollow:checked ~ main label[for="item-hollow"],
+#item-mk8:checked ~ main label[for="item-mk8"],
+#item-movingout:checked ~ main label[for="item-movingout"],
+#item-splatoon3:checked ~ main label[for="item-splatoon3"] { background:var(--spidey-blue); color:#fff; animation:popBtn .45s; }
+#item-spidey:checked ~ main label[for="item-spidey"] .default-text,
+#item-kitty:checked ~ main label[for="item-kitty"] .default-text,
+#item-miles:checked ~ main label[for="item-miles"] .default-text,
+#item-sanrio:checked ~ main label[for="item-sanrio"] .default-text,
+#item-venom:checked ~ main label[for="item-venom"] .default-text,
+#item-cinnamoroll:checked ~ main label[for="item-cinnamoroll"] .default-text,
+#item-spiderman-remastered:checked ~ main label[for="item-spiderman-remastered"] .default-text,
+#item-ghost:checked ~ main label[for="item-ghost"] .default-text,
+#item-hades:checked ~ main label[for="item-hades"] .default-text,
+#item-stardew:checked ~ main label[for="item-stardew"] .default-text,
+#item-acnh:checked ~ main label[for="item-acnh"] .default-text,
+#item-spiritfarer:checked ~ main label[for="item-spiritfarer"] .default-text,
+#item-p5r:checked ~ main label[for="item-p5r"] .default-text,
+#item-ittakestwo:checked ~ main label[for="item-ittakestwo"] .default-text,
+#item-overcooked:checked ~ main label[for="item-overcooked"] .default-text,
+#item-bundle:checked ~ main label[for="item-bundle"] .default-text,
+#item-gow:checked ~ main label[for="item-gow"] .default-text,
+#item-dmc5:checked ~ main label[for="item-dmc5"] .default-text,
+#item-sifu:checked ~ main label[for="item-sifu"] .default-text,
+#item-hifirush:checked ~ main label[for="item-hifirush"] .default-text,
+#item-cozygrove:checked ~ main label[for="item-cozygrove"] .default-text,
+#item-unpacking:checked ~ main label[for="item-unpacking"] .default-text,
+#item-shorthike:checked ~ main label[for="item-shorthike"] .default-text,
+#item-dreamlight:checked ~ main label[for="item-dreamlight"] .default-text,
+#item-kirby:checked ~ main label[for="item-kirby"] .default-text,
+#item-ff7r:checked ~ main label[for="item-ff7r"] .default-text,
+#item-dq11:checked ~ main label[for="item-dq11"] .default-text,
+#item-hollow:checked ~ main label[for="item-hollow"] .default-text,
+#item-mk8:checked ~ main label[for="item-mk8"] .default-text,
+#item-movingout:checked ~ main label[for="item-movingout"] .default-text,
+#item-splatoon3:checked ~ main label[for="item-splatoon3"] .default-text { display:none; }
+#item-spidey:checked ~ main label[for="item-spidey"] .added-text,
+#item-kitty:checked ~ main label[for="item-kitty"] .added-text,
+#item-miles:checked ~ main label[for="item-miles"] .added-text,
+#item-sanrio:checked ~ main label[for="item-sanrio"] .added-text,
+#item-venom:checked ~ main label[for="item-venom"] .added-text,
+#item-cinnamoroll:checked ~ main label[for="item-cinnamoroll"] .added-text,
+#item-spiderman-remastered:checked ~ main label[for="item-spiderman-remastered"] .added-text,
+#item-ghost:checked ~ main label[for="item-ghost"] .added-text,
+#item-hades:checked ~ main label[for="item-hades"] .added-text,
+#item-stardew:checked ~ main label[for="item-stardew"] .added-text,
+#item-acnh:checked ~ main label[for="item-acnh"] .added-text,
+#item-spiritfarer:checked ~ main label[for="item-spiritfarer"] .added-text,
+#item-p5r:checked ~ main label[for="item-p5r"] .added-text,
+#item-ittakestwo:checked ~ main label[for="item-ittakestwo"] .added-text,
+#item-overcooked:checked ~ main label[for="item-overcooked"] .added-text,
+#item-bundle:checked ~ main label[for="item-bundle"] .added-text,
+#item-gow:checked ~ main label[for="item-gow"] .added-text,
+#item-dmc5:checked ~ main label[for="item-dmc5"] .added-text,
+#item-sifu:checked ~ main label[for="item-sifu"] .added-text,
+#item-hifirush:checked ~ main label[for="item-hifirush"] .added-text,
+#item-cozygrove:checked ~ main label[for="item-cozygrove"] .added-text,
+#item-unpacking:checked ~ main label[for="item-unpacking"] .added-text,
+#item-shorthike:checked ~ main label[for="item-shorthike"] .added-text,
+#item-dreamlight:checked ~ main label[for="item-dreamlight"] .added-text,
+#item-kirby:checked ~ main label[for="item-kirby"] .added-text,
+#item-ff7r:checked ~ main label[for="item-ff7r"] .added-text,
+#item-dq11:checked ~ main label[for="item-dq11"] .added-text,
+#item-hollow:checked ~ main label[for="item-hollow"] .added-text,
+#item-mk8:checked ~ main label[for="item-mk8"] .added-text,
+#item-movingout:checked ~ main label[for="item-movingout"] .added-text,
+#item-splatoon3:checked ~ main label[for="item-splatoon3"] .added-text { display:inline; }
+.add-bag-label { position:relative; }
+.added-text { display:none; }
+#item-spidey:checked ~ main label[for="item-spidey"]::after,
+#item-kitty:checked ~ main label[for="item-kitty"]::after,
+#item-miles:checked ~ main label[for="item-miles"]::after,
+#item-sanrio:checked ~ main label[for="item-sanrio"]::after,
+#item-venom:checked ~ main label[for="item-venom"]::after,
+#item-cinnamoroll:checked ~ main label[for="item-cinnamoroll"]::after,
+#item-spiderman-remastered:checked ~ main label[for="item-spiderman-remastered"]::after,
+#item-ghost:checked ~ main label[for="item-ghost"]::after,
+#item-hades:checked ~ main label[for="item-hades"]::after,
+#item-stardew:checked ~ main label[for="item-stardew"]::after,
+#item-acnh:checked ~ main label[for="item-acnh"]::after,
+#item-spiritfarer:checked ~ main label[for="item-spiritfarer"]::after,
+#item-p5r:checked ~ main label[for="item-p5r"]::after,
+#item-ittakestwo:checked ~ main label[for="item-ittakestwo"]::after,
+#item-overcooked:checked ~ main label[for="item-overcooked"]::after,
+#item-bundle:checked ~ main label[for="item-bundle"]::after,
+#item-gow:checked ~ main label[for="item-gow"]::after,
+#item-dmc5:checked ~ main label[for="item-dmc5"]::after,
+#item-sifu:checked ~ main label[for="item-sifu"]::after,
+#item-hifirush:checked ~ main label[for="item-hifirush"]::after,
+#item-cozygrove:checked ~ main label[for="item-cozygrove"]::after,
+#item-unpacking:checked ~ main label[for="item-unpacking"]::after,
+#item-shorthike:checked ~ main label[for="item-shorthike"]::after,
+#item-dreamlight:checked ~ main label[for="item-dreamlight"]::after,
+#item-kirby:checked ~ main label[for="item-kirby"]::after,
+#item-ff7r:checked ~ main label[for="item-ff7r"]::after,
+#item-dq11:checked ~ main label[for="item-dq11"]::after,
+#item-hollow:checked ~ main label[for="item-hollow"]::after,
+#item-mk8:checked ~ main label[for="item-mk8"]::after,
+#item-movingout:checked ~ main label[for="item-movingout"]::after,
+#item-splatoon3:checked ~ main label[for="item-splatoon3"]::after { content:"🎀✨🕸️"; position:absolute; left:50%; top:-6px; pointer-events:none; animation:burst 1s ease-out forwards; }
+@keyframes popBtn { 40% { transform:scale(1.2) rotate(-4deg); } }
+@keyframes burst { from { opacity:1; transform:translate(-50%,0); } to { opacity:0; transform:translate(-50%,-70px) scale(1.8); } }
+#filter-coop:checked ~ .filter-bar label[for="filter-coop"] { background:var(--spidey-red); color:#fff; }
+#filter-coop:checked ~ .games-grid .game-card:not(.genre-coop) { display:none; }
+.card-banner { overflow:hidden; font-size:0; }
+.card-banner img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+.game-card:hover .card-banner img { transform:scale(1.12) rotate(-1.5deg); }
+.genre-pill,.stock-badge { z-index:2; font-size:.78rem; }
+.meter { height:9px; margin-top:.6rem; border:2px solid var(--ink); border-radius:99px; background:#fff; overflow:hidden; }
+.meter i { display:block; height:100%; background:repeating-linear-gradient(45deg,var(--spidey-blue) 0 8px,var(--kitty-pink) 8px 16px); }
+.meter.low-stock i { background:var(--spidey-red); animation:pulseW 1.2s infinite; }
+@keyframes pulseW { 50% { opacity:.45; } }
+.panorama { display:block; width:100%; height:150px; object-fit:cover; border:var(--border-comic); border-radius:var(--radius-kawaii); box-shadow:var(--shadow-comic); margin-bottom:1.4rem; }
+.hybrid-hero { position:relative; }
+.dangler { position:absolute; z-index:5; left:50%; top:0; font-size:2rem; transform-origin:50% 0; animation:swing 3s ease-in-out infinite alternate; }
+.dangler::before { content:""; position:absolute; left:50%; bottom:100%; width:2px; height:50px; background:var(--ink); }
+@keyframes swing { from { transform:rotate(-16deg); } to { transform:rotate(16deg); } }
+.side-picker { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:1rem; font-family:'Fredoka',sans-serif; font-weight:700; }
+.side-picker label { cursor:pointer; padding:.3rem 1rem; border:var(--border-comic); border-radius:99px; box-shadow:var(--shadow-comic-sm); background:#fff; }
+#team-spidey:checked ~ main .pick-spidey,#team-kitty:checked ~ main .pick-kitty { background:var(--ink); color:#fff; }
+#team-kitty:checked ~ * { --spidey-red:#ff5c9a; --spidey-blue:#a855f7; --kitty-blush:#fff7fb; }
+#team-kitty:checked ~ main .hero-spidey-side h1 { font-style:italic; }
+.ticker { overflow:hidden; background:var(--ink); color:#fff; border-radius:12px; margin-bottom:1.2rem; padding:.4rem 0; font-family:'Bangers',cursive; letter-spacing:1.5px; }
+.track { display:flex; width:max-content; animation:tick 25s linear infinite; }
+.track span { padding:0 2rem; white-space:nowrap; }
+@keyframes tick { to { transform:translateX(-50%); } }
+
+/* ---- Flying web hero + kiss-blowing cat (original characters) ---- */
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.flyer{position:absolute;left:0;width:150px}
+.f1{top:22%;animation:fly1 20s linear infinite 2s}
+.f2{top:62%;animation:fly2 26s linear infinite 11s;width:120px}
+.f3{top:80%;animation:fly3 30s linear infinite 18s;width:110px}
+@keyframes fly1{0%{transform:translate(-200px,40px) rotate(10deg)}16%{transform:translate(110vw,-60px) rotate(-14deg)}100%{transform:translate(110vw,-60px)}}
+@keyframes fly2{0%{transform:translate(110vw,0) scaleX(-1) rotate(-8deg)}14%{transform:translate(-200px,-90px) scaleX(-1) rotate(12deg)}100%{transform:translate(-200px,-90px) scaleX(-1)}}
+@keyframes fly3{0%{transform:translate(-200px,40px) rotate(-30deg)}14%{transform:translate(110vw,-70vh) rotate(-30deg)}100%{transform:translate(110vw,-70vh)}}
+.kisscat{position:fixed;left:12px;bottom:12px;width:92px;z-index:60;pointer-events:none;animation:catbob 2.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes catbob{50%{transform:translateY(-8px) rotate(4deg)}}
+.kisscat i{position:absolute;left:62px;top:46px;font-style:normal;font-size:1.5rem;opacity:0;animation:kiss 4.5s ease-out infinite}
+.kisscat i:nth-of-type(2){animation-delay:1.1s}.kisscat i:nth-of-type(3){animation-delay:2.2s}.kisscat i:nth-of-type(4){animation-delay:3.3s}
+@keyframes kiss{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(110px,-150px) scale(1.6) rotate(25deg)}}
+.mwah{position:absolute;left:70px;top:-14px;background:#fff;border:2.5px solid #18181b;border-radius:14px 14px 14px 2px;padding:0 .5rem;font-family:'Bangers',cursive;letter-spacing:1px;font-size:.95rem;white-space:nowrap;animation:mwah 4.5s infinite}
+@keyframes mwah{0%,60%,100%{opacity:0;transform:scale(.6)}70%,90%{opacity:1;transform:scale(1)}}
+@media(max-width:600px){.kisscat{width:64px}.flyer{width:90px}}
+
+.ribbon:nth-child(6){left:15%;animation-duration:16s;animation-delay:1s;font-size:1.7rem}.ribbon:nth-child(7){left:36%;animation-duration:13s;animation-delay:8s}.ribbon:nth-child(8){left:58%;animation-duration:18s;animation-delay:4s;font-size:1.8rem}.ribbon:nth-child(9){left:82%;animation-duration:12s;animation-delay:7s}.ribbon:nth-child(10){left:3%;animation-duration:17s;animation-delay:10s}.ribbon{opacity:.9}
