@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web &amp; Whiskers | Spider-Man × Hello Kitty Game Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Hidden Cart State Toggles (Pure CSS Interactive Bag) -->
+  <input type="checkbox" id="cart-toggle" class="hidden-toggle">
+  <input type="radio" name="team" id="team-spidey" class="hidden-toggle" checked>
+  <input type="radio" name="team" id="team-kitty" class="hidden-toggle">
+  <input type="checkbox" id="item-spidey" class="hidden-toggle item">
+  <input type="checkbox" id="item-kitty" class="hidden-toggle item">
+  <input type="checkbox" id="item-miles" class="hidden-toggle item">
+  <input type="checkbox" id="item-sanrio" class="hidden-toggle item">
+  <input type="checkbox" id="item-venom" class="hidden-toggle item">
+  <input type="checkbox" id="item-cinnamoroll" class="hidden-toggle item">
+  <input type="checkbox" id="item-spiderman-remastered" class="hidden-toggle item">
+  <input type="checkbox" id="item-ghost" class="hidden-toggle item">
+  <input type="checkbox" id="item-hades" class="hidden-toggle item">
+  <input type="checkbox" id="item-stardew" class="hidden-toggle item">
+  <input type="checkbox" id="item-acnh" class="hidden-toggle item">
+  <input type="checkbox" id="item-spiritfarer" class="hidden-toggle item">
+  <input type="checkbox" id="item-p5r" class="hidden-toggle item">
+  <input type="checkbox" id="item-ittakestwo" class="hidden-toggle item">
+  <input type="checkbox" id="item-overcooked" class="hidden-toggle item">
+  <input type="checkbox" id="item-bundle" class="hidden-toggle item">
+  <input type="checkbox" id="item-gow" class="hidden-toggle item">
+  <input type="checkbox" id="item-dmc5" class="hidden-toggle item">
+  <input type="checkbox" id="item-sifu" class="hidden-toggle item">
+  <input type="checkbox" id="item-hifirush" class="hidden-toggle item">
+  <input type="checkbox" id="item-cozygrove" class="hidden-toggle item">
+  <input type="checkbox" id="item-unpacking" class="hidden-toggle item">
+  <input type="checkbox" id="item-shorthike" class="hidden-toggle item">
+  <input type="checkbox" id="item-dreamlight" class="hidden-toggle item">
+  <input type="checkbox" id="item-kirby" class="hidden-toggle item">
+  <input type="checkbox" id="item-ff7r" class="hidden-toggle item">
+  <input type="checkbox" id="item-dq11" class="hidden-toggle item">
+  <input type="checkbox" id="item-hollow" class="hidden-toggle item">
+  <input type="checkbox" id="item-mk8" class="hidden-toggle item">
+  <input type="checkbox" id="item-movingout" class="hidden-toggle item">
+  <input type="checkbox" id="item-splatoon3" class="hidden-toggle item">
+
+  <!-- Ambient Falling Ribbons & Corner Spiderweb -->
+  <div class="ambient-layer" aria-hidden="true">
+    <span class="ribbon">🎀</span>
+    <span class="ribbon">🕸️</span>
+    <span class="ribbon">🎀</span>
+    <span class="ribbon">✨</span>
+    <span class="ribbon">🕸️</span>
+    <span class="ribbon">🎀</span>
+    <span class="ribbon">🕸️</span>
+    <span class="ribbon">🎀</span>
+    <span class="ribbon">✨</span>
+    <span class="ribbon">🕸️</span>
+  </div>
+  <div class="fx" aria-hidden="true">
+    <div class="flyer f1"><svg viewBox="0 0 170 80" xmlns="http://www.w3.org/2000/svg"><path d="M0 40Q-60 38 -120 44" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".8"/><g stroke="#18181b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 38L52 30L52 46Z" fill="#1d4ed8"/><path d="M4 30L18 40L2 52Z" fill="#111827"/><ellipse cx="68" cy="38" rx="30" ry="14" fill="#e11d48"/><path d="M52 38H84" stroke="#1d4ed8" stroke-width="9"/><path d="M92 30L132 26" fill="none" stroke="#e11d48" stroke-width="9"/><circle cx="134" cy="26" r="6" fill="#fde7d3"/><circle cx="112" cy="40" r="17" fill="#e11d48"/><path d="M112 24V56M96 40H128M100 29L124 51M124 29L100 51" fill="none" stroke="#7f1d1d" stroke-width="1.5"/><path d="M104 36Q111 30 119 38Q112 44 104 36Z" fill="#fff" stroke-width="2.5"/><path d="M118 40Q127 36 129 43Q123 47 118 40Z" fill="#fff" stroke-width="2.5"/></g></svg></div><div class="flyer f2"><svg viewBox="0 0 170 80" xmlns="http://www.w3.org/2000/svg"><path d="M0 40Q-60 38 -120 44" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".8"/><g stroke="#18181b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 38L52 30L52 46Z" fill="#1d4ed8"/><path d="M4 30L18 40L2 52Z" fill="#111827"/><ellipse cx="68" cy="38" rx="30" ry="14" fill="#e11d48"/><path d="M52 38H84" stroke="#1d4ed8" stroke-width="9"/><path d="M92 30L132 26" fill="none" stroke="#e11d48" stroke-width="9"/><circle cx="134" cy="26" r="6" fill="#fde7d3"/><circle cx="112" cy="40" r="17" fill="#e11d48"/><path d="M112 24V56M96 40H128M100 29L124 51M124 29L100 51" fill="none" stroke="#7f1d1d" stroke-width="1.5"/><path d="M104 36Q111 30 119 38Q112 44 104 36Z" fill="#fff" stroke-width="2.5"/><path d="M118 40Q127 36 129 43Q123 47 118 40Z" fill="#fff" stroke-width="2.5"/></g></svg></div><div class="flyer f3"><svg viewBox="0 0 170 80" xmlns="http://www.w3.org/2000/svg"><path d="M0 40Q-60 38 -120 44" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".8"/><g stroke="#18181b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 38L52 30L52 46Z" fill="#1d4ed8"/><path d="M4 30L18 40L2 52Z" fill="#111827"/><ellipse cx="68" cy="38" rx="30" ry="14" fill="#e11d48"/><path d="M52 38H84" stroke="#1d4ed8" stroke-width="9"/><path d="M92 30L132 26" fill="none" stroke="#e11d48" stroke-width="9"/><circle cx="134" cy="26" r="6" fill="#fde7d3"/><circle cx="112" cy="40" r="17" fill="#e11d48"/><path d="M112 24V56M96 40H128M100 29L124 51M124 29L100 51" fill="none" stroke="#7f1d1d" stroke-width="1.5"/><path d="M104 36Q111 30 119 38Q112 44 104 36Z" fill="#fff" stroke-width="2.5"/><path d="M118 40Q127 36 129 43Q123 47 118 40Z" fill="#fff" stroke-width="2.5"/></g></svg></div>
+  </div>
+  <div class="kisscat" aria-hidden="true"><svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg"><g stroke="#18181b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 118Q60 90 90 118Z" fill="#ff85b3"/><path d="M22 44L26 10L52 28Z" fill="#fff"/><path d="M98 44L94 10L68 28Z" fill="#fff"/><ellipse cx="60" cy="68" rx="46" ry="40" fill="#fff"/><path d="M42 74Q48 66 54 74M70 74Q76 66 82 74" fill="none"/><ellipse cx="60" cy="84" rx="7" ry="6" fill="#fb7185"/><circle cx="36" cy="82" r="7" fill="#fecdd3" stroke="none"/><circle cx="84" cy="82" r="7" fill="#fecdd3" stroke="none"/><path d="M6 66L26 70M6 80L26 78M114 66L94 70M114 80L94 78" fill="none" stroke-width="3"/><g fill="#ff85b3"><path d="M58 28L38 16V40Z"/><path d="M62 28L82 16V40Z"/><circle cx="60" cy="28" r="6"/></g></g></svg><span class="mwah">mwah!</span><i>💋</i><i>💖</i><i>💋</i><i>💗</i></div>
+
+  <svg class="corner-web" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M200,0 L0,0 M200,0 L200,200 M200,0 L40,160 M200,0 L100,190 M200,0 L10,90" stroke="#18181b" stroke-width="2.5" fill="none"/>
+    <path d="M160,0 Q155,35 130,50 Q110,65 80,60" stroke="#18181b" stroke-width="2" fill="none"/>
+    <path d="M120,0 Q110,65 75,95 Q45,115 15,110" stroke="#18181b" stroke-width="2" fill="none"/>
+    <path d="M80,0 Q70,95 25,145" stroke="#18181b" stroke-width="2" fill="none"/>
+  </svg>
+
+  <!-- Slide-Out Pure CSS Cart Drawer -->
+  <label for="cart-toggle" class="cart-backdrop"></label>
+  <aside class="cart-drawer">
+    <div>
+      <div class="cart-header">
+        <h3>🛍️ Your Spidey-Kitty Bag</h3>
+        <label for="cart-toggle" class="close-cart" title="Close Bag">✕</label>
+      </div>
+      <div class="cart-items-list">
+        <p style="font-size: 0.88rem; color: #52525b;">Click <strong>"+ Add to Bag"</strong> on any game card to pack it here!</p>
+        <div class="cart-item-row row-spidey"><div><strong>Marvel's Spider-Man 2</strong><div style="font-size:0.8rem;">$49.99</div></div><label for="item-spidey" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-kitty"><div><strong>Hello Kitty Island Adventure</strong><div style="font-size:0.8rem;">$39.99</div></div><label for="item-kitty" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-miles"><div><strong>Spider-Man: Miles Morales</strong><div style="font-size:0.8rem;">$34.99</div></div><label for="item-miles" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-sanrio"><div><strong>Sanrio Dream Cafe</strong><div style="font-size:0.8rem;">$29.99</div></div><label for="item-sanrio" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-venom"><div><strong>Web-Slinger: Symbiote Edition</strong><div style="font-size:0.8rem;">$59.99</div></div><label for="item-venom" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-cinnamoroll"><div><strong>Cinnamoroll Sky Kingdom</strong><div style="font-size:0.8rem;">$44.99</div></div><label for="item-cinnamoroll" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-spiderman-remastered"><div><strong>Marvel's Spider-Man Remastered</strong><div style="font-size:0.8rem;">$39.99</div></div><label for="item-spiderman-remastered" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-ghost"><div><strong>Ghost of Tsushima</strong><div style="font-size:0.8rem;">$44.99</div></div><label for="item-ghost" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-hades"><div><strong>Hades</strong><div style="font-size:0.8rem;">$24.99</div></div><label for="item-hades" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-stardew"><div><strong>Stardew Valley</strong><div style="font-size:0.8rem;">$14.99</div></div><label for="item-stardew" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-acnh"><div><strong>Animal Crossing: New Horizons</strong><div style="font-size:0.8rem;">$59.99</div></div><label for="item-acnh" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-spiritfarer"><div><strong>Spiritfarer</strong><div style="font-size:0.8rem;">$29.99</div></div><label for="item-spiritfarer" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-p5r"><div><strong>Persona 5 Royal</strong><div style="font-size:0.8rem;">$49.99</div></div><label for="item-p5r" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-ittakestwo"><div><strong>It Takes Two</strong><div style="font-size:0.8rem;">$29.99</div></div><label for="item-ittakestwo" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-overcooked"><div><strong>Overcooked! 2</strong><div style="font-size:0.8rem;">$24.99</div></div><label for="item-overcooked" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-bundle"><div><strong>Spidey × Kitty Duo Bundle</strong><div style="font-size:0.8rem;">$84.99</div></div><label for="item-bundle" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-gow"><div><strong>God of War Ragnarök</strong><div style="font-size:0.8rem;">$59.99</div></div><label for="item-gow" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-dmc5"><div><strong>Devil May Cry 5</strong><div style="font-size:0.8rem;">$29.99</div></div><label for="item-dmc5" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-sifu"><div><strong>Sifu</strong><div style="font-size:0.8rem;">$34.99</div></div><label for="item-sifu" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-hifirush"><div><strong>Hi-Fi Rush</strong><div style="font-size:0.8rem;">$29.99</div></div><label for="item-hifirush" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-cozygrove"><div><strong>Cozy Grove</strong><div style="font-size:0.8rem;">$19.99</div></div><label for="item-cozygrove" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-unpacking"><div><strong>Unpacking</strong><div style="font-size:0.8rem;">$19.99</div></div><label for="item-unpacking" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-shorthike"><div><strong>A Short Hike</strong><div style="font-size:0.8rem;">$9.99</div></div><label for="item-shorthike" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-dreamlight"><div><strong>Disney Dreamlight Valley</strong><div style="font-size:0.8rem;">$39.99</div></div><label for="item-dreamlight" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-kirby"><div><strong>Kirby and the Forgotten Land</strong><div style="font-size:0.8rem;">$49.99</div></div><label for="item-kirby" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-ff7r"><div><strong>Final Fantasy VII Remake</strong><div style="font-size:0.8rem;">$44.99</div></div><label for="item-ff7r" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-dq11"><div><strong>Dragon Quest XI S</strong><div style="font-size:0.8rem;">$39.99</div></div><label for="item-dq11" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-hollow"><div><strong>Hollow Knight</strong><div style="font-size:0.8rem;">$14.99</div></div><label for="item-hollow" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-mk8"><div><strong>Mario Kart 8 Deluxe</strong><div style="font-size:0.8rem;">$54.99</div></div><label for="item-mk8" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-movingout"><div><strong>Moving Out</strong><div style="font-size:0.8rem;">$19.99</div></div><label for="item-movingout" class="remove-item-lbl">Remove</label></div>
+        <div class="cart-item-row row-splatoon3"><div><strong>Splatoon 3</strong><div style="font-size:0.8rem;">$54.99</div></div><label for="item-splatoon3" class="remove-item-lbl">Remove</label></div>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <a href="contact.html" class="checkout-btn">Proceed to Order Inquiry 🎀</a>
+    </div>
+  </aside>
+
+  <!-- Header & Navigation -->
+  <header>
+    <a href="index.html" class="brand-logo">
+      <span class="brand-badge">W&amp;W</span>
+      <span class="brand-title">Web &amp; <span>Whiskers</span></span>
+    </a>
+
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="games.html">Games &amp; Stock</a>
+      <a href="about.html">Our Story</a>
+      <a href="contact.html">Contact</a>
+      <label for="cart-toggle" class="cart-trigger-btn">🛍️ View Bag</label>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="side-picker"><span>Pick your side:</span><label for="team-spidey" class="pick-spidey">🕷️ Team Spidey</label><label for="team-kitty" class="pick-kitty">🎀 Team Kitty</label></div>
+    <div class="ticker" aria-hidden="true"><div class="track"><span>THWIP! New drops in stock</span><span>🎀 Free ribbon on every order</span><span>🕸️ Web-sealed sleeves</span><span>✨ Cozy co-op nights</span><span>THWIP! New drops in stock</span><span>🎀 Free ribbon on every order</span><span>🕸️ Web-sealed sleeves</span><span>✨ Cozy co-op nights</span></div></div>
+    <!-- 50/50 Spider-Man & Hello Kitty Split Hero -->
+    <img class="panorama" src="images/panorama.svg" alt="Skyline of city rooftops on the left and pastel hills with bows on the right">
+    <section class="hybrid-hero"><span class="dangler" aria-hidden="true">🕷️</span>
+      <div class="hero-spidey-side">
+        <span class="comic-tag">THWIP! NEW DROPS IN STOCK</span>
+        <h1>FRIENDLY NEIGHBORHOOD ARCADE</h1>
+        <p>High-flying action blockbusters, collector steelbooks, and frame-perfect boss fights—curated with comic-book energy.</p>
+        <div class="hero-cta-group">
+          <a href="games.html" class="btn-primary">Browse All Games 🕷️</a>
+          <a href="about.html" class="btn-secondary">Meet the Squad</a>
+        </div>
+      </div>
+
+      <div class="hero-kitty-side">
+        <div>
+          <span class="kawaii-tag">🎀 100% Kawaii &amp; Cozy Certified</span>
+          <h2>Sweetest Co-Op &amp; Cozy Adventures!</h2>
+          <p>From pastel island life to couch co-op classics, every order ships wrapped in signature pink ribbons and web-sealed protective sleeves.</p>
+        </div>
+
+        <div class="mascot-duet-card">
+          <strong>✨ Live Store Pulse</strong>
+          <div class="mascot-stats">
+            <div class="stat-pill"><strong>31+</strong>Titles Ready</div>
+            <div class="stat-pill"><strong>24h</strong>Fast Dispatch</div>
+            <div class="stat-pill"><strong>50/50</strong>Action &amp; Cozy</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Picks Section -->
+    <section>
+      <div class="section-title-bar">
+        <h2>🔥 Featured Dual-Universe Picks</h2>
+        <a href="games.html" class="btn-secondary">See Full Stock Table →</a>
+      </div>
+
+      <div class="games-grid">
+      <article class="game-card genre-action">
+        <div class="card-banner"><img src="images/spidey.svg" alt="Marvel&#x27;s Spider-Man 2 cover art"><span class="genre-pill">Action</span><span class="stock-badge in-stock">14 In Stock</span></div>
+        <div class="card-body"><div><h3>Marvel's Spider-Man 2</h3><p>Dual-protagonist web-swinging across Manhattan, Queens, and Brooklyn.</p><div class="meter in-stock" title="Stock level"><i style="width:84%"></i></div></div>
+          <div class="card-footer-row"><span class="price-tag">$49.99</span><label for="item-spidey" class="add-bag-label"><span class="default-text">+ Add to Bag</span><span class="added-text">✓ In Bag!</span></label></div></div>
+      </article>
+      <article class="game-card genre-cozy">
+        <div class="card-banner"><img src="images/kitty.svg" alt="Hello Kitty Island Adventure cover art"><span class="genre-pill">Cozy</span><span class="stock-badge low-stock">3 Left!</span></div>
+        <div class="card-body"><div><h3>Hello Kitty Island Adventure</h3><p>Decorate cabins, solve island puzzles, and craft gifts with Hello Kitty.</p><div class="meter low-stock" title="Stock level"><i style="width:24%"></i></div></div>
+          <div class="card-footer-row"><span class="price-tag">$39.99</span><label for="item-kitty" class="add-bag-label"><span class="default-text">+ Add to Bag</span><span class="added-text">✓ In Bag!</span></label></div></div>
+      </article>
+      <article class="game-card genre-coop">
+        <div class="card-banner"><img src="images/bundle.svg" alt="Spidey × Kitty Duo Bundle cover art"><span class="genre-pill">Coop</span><span class="stock-badge in-stock">9 In Stock</span></div>
+        <div class="card-body"><div><h3>Spidey × Kitty Duo Bundle</h3><p>Two wireless controllers (Crimson Web &amp; Blush Bow) plus 2 digital codes.</p><div class="meter in-stock" title="Stock level"><i style="width:54%"></i></div></div>
+          <div class="card-footer-row"><span class="price-tag">$84.99</span><label for="item-bundle" class="add-bag-label"><span class="default-text">+ Add to Bag</span><span class="added-text">✓ In Bag!</span></label></div></div>
+      </article>
+      <article class="game-card genre-action">
+        <div class="card-banner"><img src="images/miles.svg" alt="Spider-Man: Miles Morales cover art"><span class="genre-pill">Action</span><span class="stock-badge in-stock">11 In Stock</span></div>
+        <div class="card-body"><div><h3>Spider-Man: Miles Morales</h3><p>Master bio-electric venom blasts and camouflage in snowy Harlem.</p><div class="meter in-stock" title="Stock level"><i style="width:66%"></i></div></div>
+          <div class="card-footer-row"><span class="price-tag">$34.99</span><label for="item-miles" class="add-bag-label"><span class="default-text">+ Add to Bag</span><span class="added-text">✓ In Bag!</span></label></div></div>
+      </article>
+      <article class="game-card genre-cozy">
+        <div class="card-banner"><img src="images/sanrio.svg" alt="Sanrio Dream Cafe cover art"><span class="genre-pill">Cozy</span><span class="stock-badge in-stock">19 In Stock</span></div>
+        <div class="card-body"><div><h3>Sanrio Dream Cafe</h3><p>Run a pastel patisserie with My Melody and Kuromi in fast-paced co-op.</p><div class="meter in-stock" title="Stock level"><i style="width:100%"></i></div></div>
+          <div class="card-footer-row"><span class="price-tag">$29.99</span><label for="item-sanrio" class="add-bag-label"><span class="default-text">+ Add to Bag</span><span class="added-text">✓ In Bag!</span></label></div></div>
+      </article>
+      <article class="game-card genre-cozy">
+        <div class="card-banner"><img src="images/stardew.svg" alt="Stardew Valley cover art"><span class="genre-pill">Cozy</span><span class="stock-badge in-stock">22 In Stock</span></div>
+        <div class="card-body"><div><h3>Stardew Valley</h3><p>Inherit a tiny farm, raise chickens and make friends with the whole village.</p><div class="meter in-stock" title="Stock level"><i style="width:100%"></i></div></div>
+          <div class="card-footer-row"><span class="price-tag">$14.99</span><label for="item-stardew" class="add-bag-label"><span class="default-text">+ Add to Bag</span><span class="added-text">✓ In Bag!</span></label></div></div>
+      </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Web &amp; Whiskers Gaming Store</strong> — Designed &amp; Developed by Mariam, Burhan &amp; Saad (FAST-NUCES ICT Project)</p>
+  </footer>
+
+</body>
+</html>
